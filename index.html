@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ôn tập Cuối kì I – Tin học 11 (44 TN + 12 Đ/S)</title>
+    <title>Ôn tập Cuối kì I – Tin học 11 </title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -102,76 +102,65 @@
     <script>
         // ============================================================
         // 1. DỮ LIỆU 44 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN
-        //    (12 câu Đề LẺ + 12 câu Đề CHẴN + 20 câu bổ sung)
         // ============================================================
-        const mcqData = [
-            // --- 12 CÂU TỪ ĐỀ LẺ ---
-            { src: 'Đề Lẻ', topic: 'Hệ điều hành & Phần cứng', q: 'Cơ chế nào của hệ điều hành máy tính cá nhân giúp tự động nhận biết các thiết bị ngoại vi ngay khi khởi động máy?', opts: ['Giao diện dòng lệnh.', 'Cơ chế Plug & Play.', 'Chế độ đa nhiệm.', 'Hợp mảnh đĩa cứng.'], ans: 1, exp: 'Cơ chế Plug & Play (Cắm và chạy) giúp hệ điều hành tự động nhận diện thiết bị ngoại vi.' },
-            { src: 'Đề Lẻ', topic: 'Internet & An toàn số', q: 'Thiết bị mạng hoặc dịch vụ nào sau đây giúp người dùng lưu trữ và chia sẻ tệp tin trực tuyến thông qua Internet?', opts: ['Ổ đĩa cứng gắn trong (HDD).', 'Dịch vụ đám mây Google Drive.', 'Cổng kết nối âm thanh HDMI.', 'Máy in phun màu đa năng.'], ans: 1, exp: 'Google Drive là dịch vụ lưu trữ đám mây trực tuyến qua Internet.' },
-            { src: 'Đề Lẻ', topic: 'Internet & An toàn số', q: 'Trong ba nguyên tắc nhận biết và phòng tránh lừa đảo trên không gian số, nguyên tắc nào khuyên chúng ta nên xác minh lại thông tin trực tiếp?', opts: ['Hãy chậm lại.', 'Kiểm tra ngay.', 'Dừng lại, không gửi.', 'Chia sẻ rộng rãi.'], ans: 1, exp: 'Nguyên tắc "Kiểm tra ngay" khuyên xác minh lại thông tin qua kênh liên lạc trực tiếp đáng tin cậy.' },
-            { src: 'Đề Lẻ', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Việc thêm mới, xoá bỏ hoặc chỉnh sửa dữ liệu điểm của học sinh trong sổ điểm điện tử được gọi chung là thao tác nào?', opts: ['Truy xuất dữ liệu.', 'Cập nhật dữ liệu.', 'Khai thác thông tin.', 'Bảo mật dữ liệu.'], ans: 1, exp: 'Cập nhật dữ liệu bao gồm thêm mới, sửa đổi và xóa dữ liệu.' },
-            { src: 'Đề Lẻ', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Trong các thiết bị sau đây, thiết bị nào thường được dùng để thu thập dữ liệu hàng hoá tự động tại quầy thanh toán siêu thị?', opts: ['Đầu đọc mã vạch.', 'Màn hình cảm ứng.', 'Máy chiếu đa năng.', 'Tai nghe không dây.'], ans: 0, exp: 'Đầu đọc mã vạch giúp thu thập thông tin mã hàng hóa tự động và chính xác.' },
-            { src: 'Đề Lẻ', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Hệ quản trị cơ sở dữ liệu nào sau đây là phần mềm mã nguồn mở phổ biến nhất hiện nay?', opts: ['Microsoft SQL Server.', 'Oracle Database.', 'MySQL.', 'Microsoft Access.'], ans: 2, exp: 'MySQL là hệ QTCSDL mã nguồn mở rất phổ biến trong phát triển web và ứng dụng.' },
-            { src: 'Đề Lẻ', topic: 'CSDL quan hệ', q: 'Trong một bảng của cơ sở dữ liệu quan hệ, mỗi hàng (dòng) tương ứng với khái niệm nào sau đây?', opts: ['Một trường dữ liệu.', 'Một bản ghi dữ liệu.', 'Một khoá ngoại.', 'Một kiểu dữ liệu.'], ans: 1, exp: 'Mỗi hàng (dòng) là một bản ghi (record) lưu thông tin về một đối tượng cụ thể.' },
-            { src: 'Đề Lẻ', topic: 'CSDL quan hệ', q: 'Trong cơ sở dữ liệu quan hệ, khoá chính (Primary Key) của một bảng phải thoả mãn điều kiện bắt buộc nào?', opts: ['Giá trị có thể trùng lặp giữa các hàng.', 'Giá trị xác định duy nhất mỗi bản ghi.', 'Bắt buộc phải là kiểu dữ liệu văn bản.', 'Có thể để trống (giá trị NULL) tuỳ ý.'], ans: 1, exp: 'Khóa chính phải có giá trị duy nhất và không được để trống (NOT NULL) để xác định duy nhất mỗi bản ghi.' },
-            { src: 'Đề Lẻ', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Hoạt động lọc ra danh sách học sinh có điểm học kì môn Toán từ 8,0 trở lên thuộc nhóm thao tác nào sau đây?', opts: ['Cập nhật dữ liệu.', 'Thu thập thủ công.', 'Truy xuất dữ liệu.', 'Sao lưu dự phòng.'], ans: 2, exp: 'Tìm kiếm, sắp xếp, lọc dữ liệu theo điều kiện là thao tác truy xuất dữ liệu.' },
-            { src: 'Đề Lẻ', topic: 'CSDL quan hệ', q: 'Mục đích chính của việc thiết lập mối liên kết giữa các bảng thông qua khoá ngoài trong cơ sở dữ liệu quan hệ là gì?', opts: ['Tăng kích thước lưu trữ của tệp.', 'Hạn chế dư thừa và đảm bảo nhất quán.', 'Làm chậm tốc độ truy vấn dữ liệu.', 'Ẩn hoàn toàn dữ liệu khỏi người dùng.'], ans: 1, exp: 'Liên kết bảng qua khóa ngoài giúp giảm dư thừa dữ liệu và đảm bảo tính nhất quán khi cập nhật.' },
-            { src: 'Đề Lẻ', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Khi lập bảng thống kê tỉ lệ học sinh xếp loại Tốt, Khá, Đạt, Chưa đạt từ bảng điểm cả lớp, người giáo viên đang thực hiện việc gì?', opts: ['Cập nhật dữ liệu gốc.', 'Khai thác thông tin.', 'Định dạng văn bản.', 'Kiểm tra lỗi phần cứng.'], ans: 1, exp: 'Tổng hợp, tính toán, thống kê để rút ra tri thức/đánh giá là khai thác thông tin.' },
-            { src: 'Đề Lẻ', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Tại sao dữ liệu trong các bài toán quản lí (như ngân hàng, bệnh viện, trường học) cần phải được cập nhật thường xuyên?', opts: ['Để giảm dung lượng bộ nhớ RAM.', 'Để phản ánh đúng hiện trạng thực tế.', 'Để thay thế hoàn toàn hệ điều hành.', 'Để tăng tốc độ xung nhịp của CPU.'], ans: 1, exp: 'Cập nhật thường xuyên giúp dữ liệu luôn chính xác và phản ánh đúng thực tế đang diễn ra.' },
+        const mcqDataRaw = [
+            { topic: 'Hệ điều hành & Phần cứng', q: 'Cơ chế nào của hệ điều hành máy tính cá nhân giúp tự động nhận biết các thiết bị ngoại vi ngay khi khởi động máy?', opts: ['Giao diện dòng lệnh.', 'Cơ chế Plug & Play.', 'Chế độ đa nhiệm.', 'Hợp mảnh đĩa cứng.'], ans: 1, exp: 'Cơ chế Plug & Play (Cắm và chạy) giúp hệ điều hành tự động nhận diện thiết bị ngoại vi.' },
+            { topic: 'Internet & An toàn số', q: 'Thiết bị mạng hoặc dịch vụ nào sau đây giúp người dùng lưu trữ và chia sẻ tệp tin trực tuyến thông qua Internet?', opts: ['Ổ đĩa cứng gắn trong (HDD).', 'Dịch vụ đám mây Google Drive.', 'Cổng kết nối âm thanh HDMI.', 'Máy in phun màu đa năng.'], ans: 1, exp: 'Google Drive là dịch vụ lưu trữ đám mây trực tuyến qua Internet.' },
+            { topic: 'Internet & An toàn số', q: 'Trong ba nguyên tắc nhận biết và phòng tránh lừa đảo trên không gian số, nguyên tắc nào khuyên chúng ta nên xác minh lại thông tin trực tiếp?', opts: ['Hãy chậm lại.', 'Kiểm tra ngay.', 'Dừng lại, không gửi.', 'Chia sẻ rộng rãi.'], ans: 1, exp: 'Nguyên tắc "Kiểm tra ngay" khuyên xác minh lại thông tin qua kênh liên lạc trực tiếp đáng tin cậy.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Việc thêm mới, xoá bỏ hoặc chỉnh sửa dữ liệu điểm của học sinh trong sổ điểm điện tử được gọi chung là thao tác nào?', opts: ['Truy xuất dữ liệu.', 'Cập nhật dữ liệu.', 'Khai thác thông tin.', 'Bảo mật dữ liệu.'], ans: 1, exp: 'Cập nhật dữ liệu bao gồm thêm mới, sửa đổi và xóa dữ liệu.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Trong các thiết bị sau đây, thiết bị nào thường được dùng để thu thập dữ liệu hàng hoá tự động tại quầy thanh toán siêu thị?', opts: ['Đầu đọc mã vạch.', 'Màn hình cảm ứng.', 'Máy chiếu đa năng.', 'Tai nghe không dây.'], ans: 0, exp: 'Đầu đọc mã vạch giúp thu thập thông tin mã hàng hóa tự động và chính xác.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Hệ quản trị cơ sở dữ liệu nào sau đây là phần mềm mã nguồn mở phổ biến nhất hiện nay?', opts: ['Microsoft SQL Server.', 'Oracle Database.', 'MySQL.', 'Microsoft Access.'], ans: 2, exp: 'MySQL là hệ QTCSDL mã nguồn mở rất phổ biến trong phát triển web và ứng dụng.' },
+            { topic: 'CSDL quan hệ', q: 'Trong một bảng của cơ sở dữ liệu quan hệ, mỗi hàng (dòng) tương ứng với khái niệm nào sau đây?', opts: ['Một trường dữ liệu.', 'Một bản ghi dữ liệu.', 'Một khoá ngoại.', 'Một kiểu dữ liệu.'], ans: 1, exp: 'Mỗi hàng (dòng) là một bản ghi (record) lưu thông tin về một đối tượng cụ thể.' },
+            { topic: 'CSDL quan hệ', q: 'Trong cơ sở dữ liệu quan hệ, khoá chính (Primary Key) của một bảng phải thoả mãn điều kiện bắt buộc nào?', opts: ['Giá trị có thể trùng lặp giữa các hàng.', 'Giá trị xác định duy nhất mỗi bản ghi.', 'Bắt buộc phải là kiểu dữ liệu văn bản.', 'Có thể để trống (giá trị NULL) tuỳ ý.'], ans: 1, exp: 'Khóa chính phải có giá trị duy nhất và không được để trống (NOT NULL) để xác định duy nhất mỗi bản ghi.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Hoạt động lọc ra danh sách học sinh có điểm học kì môn Toán từ 8,0 trở lên thuộc nhóm thao tác nào sau đây?', opts: ['Cập nhật dữ liệu.', 'Thu thập thủ công.', 'Truy xuất dữ liệu.', 'Sao lưu dự phòng.'], ans: 2, exp: 'Tìm kiếm, sắp xếp, lọc dữ liệu theo điều kiện là thao tác truy xuất dữ liệu.' },
+            { topic: 'CSDL quan hệ', q: 'Mục đích chính của việc thiết lập mối liên kết giữa các bảng thông qua khoá ngoài trong cơ sở dữ liệu quan hệ là gì?', opts: ['Tăng kích thước lưu trữ của tệp.', 'Hạn chế dư thừa và đảm bảo nhất quán.', 'Làm chậm tốc độ truy vấn dữ liệu.', 'Ẩn hoàn toàn dữ liệu khỏi người dùng.'], ans: 1, exp: 'Liên kết bảng qua khóa ngoài giúp giảm dư thừa dữ liệu và đảm bảo tính nhất quán khi cập nhật.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Khi lập bảng thống kê tỉ lệ học sinh xếp loại Tốt, Khá, Đạt, Chưa đạt từ bảng điểm cả lớp, người giáo viên đang thực hiện việc gì?', opts: ['Cập nhật dữ liệu gốc.', 'Khai thác thông tin.', 'Định dạng văn bản.', 'Kiểm tra lỗi phần cứng.'], ans: 1, exp: 'Tổng hợp, tính toán, thống kê để rút ra tri thức/đánh giá là khai thác thông tin.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Tại sao dữ liệu trong các bài toán quản lí (như ngân hàng, bệnh viện, trường học) cần phải được cập nhật thường xuyên?', opts: ['Để giảm dung lượng bộ nhớ RAM.', 'Để phản ánh đúng hiện trạng thực tế.', 'Để thay thế hoàn toàn hệ điều hành.', 'Để tăng tốc độ xung nhịp của CPU.'], ans: 1, exp: 'Cập nhật thường xuyên giúp dữ liệu luôn chính xác và phản ánh đúng thực tế đang diễn ra.' },
 
-            // --- 12 CÂU TỪ ĐỀ CHẴN ---
-            { src: 'Đề Chẵn', topic: 'Hệ điều hành & Phần cứng', q: 'Phần mềm nào sau đây là ví dụ tiêu biểu về hệ điều hành mã nguồn mở phổ biến trên máy tính cá nhân?', opts: ['Microsoft Windows 11.', 'Hệ điều hành Linux (Ubuntu).', 'Hệ điều hành macOS.', 'Bộ ứng dụng Microsoft Office.'], ans: 1, exp: 'Linux (ví dụ Ubuntu) là hệ điều hành mã nguồn mở nổi tiếng và miễn phí.' },
-            { src: 'Đề Chẵn', topic: 'Internet & An toàn số', q: 'Khi chia sẻ một tệp tài liệu trên Google Drive, quyền nào cho phép người được chia sẻ thực hiện mọi thao tác như sửa, xoá, đổi tên?', opts: ['Quyền chỉ xem.', 'Quyền nhận xét.', 'Quyền chỉnh sửa.', 'Quyền tải xuống.'], ans: 2, exp: 'Quyền chỉnh sửa (Editor) cho phép người dùng sửa đổi, xóa hoặc đổi tên tệp.' },
-            { src: 'Đề Chẵn', topic: 'Internet & An toàn số', q: 'Trong các quy tắc ứng xử trên mạng xã hội theo Quyết định số 874/QĐ-BTTTT, quy tắc nào yêu cầu hành vi phải phù hợp với đạo đức và văn hoá dân tộc?', opts: ['Quy tắc lành mạnh.', 'Quy tắc bảo mật thông tin.', 'Quy tắc trách nhiệm.', 'Quy tắc tôn trọng pháp luật.'], ans: 0, exp: 'Quy tắc lành mạnh yêu cầu hành vi ứng xử trên MXH phù hợp giá trị đạo đức, văn hóa truyền thống dân tộc.' },
-            { src: 'Đề Chẵn', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Việc tìm kiếm, sắp xếp hoặc lọc ra các bản ghi thoả mãn một điều kiện cụ thể từ cơ sở dữ liệu đã lưu trữ được gọi là gì?', opts: ['Cập nhật dữ liệu.', 'Truy xuất dữ liệu.', 'Sao lưu dữ liệu.', 'Phục hồi dữ liệu.'], ans: 1, exp: 'Đây là định nghĩa của thao tác truy xuất dữ liệu.' },
-            { src: 'Đề Chẵn', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Thiết bị nào sau đây là ví dụ về việc thu thập dữ liệu tự động trong ngành điện lực giúp theo dõi chỉ số tiêu thụ điện từ xa?', opts: ['Đồng hồ đo điện cơ khí.', 'Công tơ điện tử thông minh.', 'Bảng ghi số liệu bằng giấy.', 'Máy tính bỏ túi cầm tay.'], ans: 1, exp: 'Công tơ điện tử thông minh tự động đo và truyền chỉ số điện năng từ xa.' },
-            { src: 'Đề Chẵn', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Hệ quản trị cơ sở dữ liệu nào sau đây là phần mềm thương mại có phí do hãng Microsoft phát triển?', opts: ['PostgreSQL.', 'MySQL.', 'SQL Server.', 'MariaDB.'], ans: 2, exp: 'Microsoft SQL Server là hệ QTCSDL thương mại phổ biến của Microsoft.' },
-            { src: 'Đề Chẵn', topic: 'CSDL quan hệ', q: 'Trong một bảng của cơ sở dữ liệu quan hệ, mỗi cột (trường) thể hiện đặc điểm nào sau đây?', opts: ['Một bản ghi duy nhất.', 'Một thuộc tính của đối tượng.', 'Một khoá chính của bảng.', 'Một liên kết giữa hai tệp.'], ans: 1, exp: 'Mỗi cột (trường/field) biểu diễn một thuộc tính của đối tượng.' },
-            { src: 'Đề Chẵn', topic: 'CSDL quan hệ', q: 'Trong thực tế, khoá chính của bảng HOC_SINH trong nhà trường nên chọn trường thông tin nào sau đây?', opts: ['Họ và tên học sinh.', 'Mã định danh học sinh.', 'Ngày tháng năm sinh.', 'Địa chỉ nơi thường trú.'], ans: 1, exp: 'Mã định danh học sinh là duy nhất cho mỗi học sinh, không bị trùng lặp.' },
-            { src: 'Đề Chẵn', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Thao tác sửa lại tên "Dương Hồng Anh" thành "Dương Hoàng Anh" trong bảng điểm môn Toán là ví dụ của công việc nào?', opts: ['Cập nhật dữ liệu.', 'Khai thác thông tin.', 'Phân tích dữ liệu.', 'Thiết kế bảng tính.'], ans: 0, exp: 'Sửa đổi giá trị dữ liệu là một thao tác cập nhật dữ liệu.' },
-            { src: 'Đề Chẵn', topic: 'CSDL quan hệ', q: 'Trong cơ sở dữ liệu quan hệ, ưu điểm nổi bật nhất so với việc lưu trữ rời rạc bằng các tệp văn bản riêng lẻ là gì?', opts: ['Dung lượng tệp luôn lớn hơn rất nhiều.', 'Dữ liệu được quản lí tập trung, nhất quán.', 'Không cần sử dụng phần mềm chuyên dụng.', 'Chỉ một người duy nhất được phép xem.'], ans: 1, exp: 'CSDL quan hệ giúp quản lí tập trung, hạn chế dư thừa và đảm bảo tính nhất quán dữ liệu.' },
-            { src: 'Đề Chẵn', topic: 'Hệ điều hành & Phần cứng', q: 'Bộ phận nào trong CPU trực tiếp thực hiện tất cả các phép tính số học và phép toán lôgic của máy tính?', opts: ['Bộ điều khiển (CU).', 'Bộ số học và lôgic (ALU).', 'Bộ nhớ đệm (Cache).', 'Thanh ghi (Register).'], ans: 1, exp: 'ALU (Arithmetic Logic Unit) thực hiện các phép toán số học và lôgic.' },
-            { src: 'Đề Chẵn', topic: 'Hệ điều hành & Phần cứng', q: 'Tại sao các thiết bị lưu trữ ngoài như đĩa thể rắn SSD lại có tốc độ truy cập dữ liệu nhanh hơn nhiều so với đĩa cứng HDD truyền thống?', opts: ['Do không có bộ phận chuyển động cơ học.', 'Do luôn có dung lượng nhớ nhỏ hơn HDD.', 'Do hoạt động nhờ nguồn điện một chiều.', 'Do dữ liệu được ghi trên bề mặt từ tính.'], ans: 0, exp: 'SSD sử dụng chip nhớ flash bán dẫn, không có bộ phận cơ học quay như HDD.' },
+            { topic: 'Hệ điều hành & Phần cứng', q: 'Phần mềm nào sau đây là ví dụ tiêu biểu về hệ điều hành mã nguồn mở phổ biến trên máy tính cá nhân?', opts: ['Microsoft Windows 11.', 'Hệ điều hành Linux (Ubuntu).', 'Hệ điều hành macOS.', 'Bộ ứng dụng Microsoft Office.'], ans: 1, exp: 'Linux (ví dụ Ubuntu) là hệ điều hành mã nguồn mở nổi tiếng và miễn phí.' },
+            { topic: 'Internet & An toàn số', q: 'Khi chia sẻ một tệp tài liệu trên Google Drive, quyền nào cho phép người được chia sẻ thực hiện mọi thao tác như sửa, xoá, đổi tên?', opts: ['Quyền chỉ xem.', 'Quyền nhận xét.', 'Quyền chỉnh sửa.', 'Quyền tải xuống.'], ans: 2, exp: 'Quyền chỉnh sửa (Editor) cho phép người dùng sửa đổi, xóa hoặc đổi tên tệp.' },
+            { topic: 'Internet & An toàn số', q: 'Trong các quy tắc ứng xử trên mạng xã hội theo Quyết định số 874/QĐ-BTTTT, quy tắc nào yêu cầu hành vi phải phù hợp với đạo đức và văn hoá dân tộc?', opts: ['Quy tắc lành mạnh.', 'Quy tắc bảo mật thông tin.', 'Quy tắc trách nhiệm.', 'Quy tắc tôn trọng pháp luật.'], ans: 0, exp: 'Quy tắc lành mạnh yêu cầu hành vi ứng xử trên MXH phù hợp giá trị đạo đức, văn hóa truyền thống dân tộc.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Việc tìm kiếm, sắp xếp hoặc lọc ra các bản ghi thoả mãn một điều kiện cụ thể từ cơ sở dữ liệu đã lưu trữ được gọi là gì?', opts: ['Cập nhật dữ liệu.', 'Truy xuất dữ liệu.', 'Sao lưu dữ liệu.', 'Phục hồi dữ liệu.'], ans: 1, exp: 'Đây là định nghĩa của thao tác truy xuất dữ liệu.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Thiết bị nào sau đây là ví dụ về việc thu thập dữ liệu tự động trong ngành điện lực giúp theo dõi chỉ số tiêu thụ điện từ xa?', opts: ['Đồng hồ đo điện cơ khí.', 'Công tơ điện tử thông minh.', 'Bảng ghi số liệu bằng giấy.', 'Máy tính bỏ túi cầm tay.'], ans: 1, exp: 'Công tơ điện tử thông minh tự động đo và truyền chỉ số điện năng từ xa.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Hệ quản trị cơ sở dữ liệu nào sau đây là phần mềm thương mại có phí do hãng Microsoft phát triển?', opts: ['PostgreSQL.', 'MySQL.', 'SQL Server.', 'MariaDB.'], ans: 2, exp: 'Microsoft SQL Server là hệ QTCSDL thương mại phổ biến của Microsoft.' },
+            { topic: 'CSDL quan hệ', q: 'Trong một bảng của cơ sở dữ liệu quan hệ, mỗi cột (trường) thể hiện đặc điểm nào sau đây?', opts: ['Một bản ghi duy nhất.', 'Một thuộc tính của đối tượng.', 'Một khoá chính của bảng.', 'Một liên kết giữa hai tệp.'], ans: 1, exp: 'Mỗi cột (trường/field) biểu diễn một thuộc tính của đối tượng.' },
+            { topic: 'CSDL quan hệ', q: 'Trong thực tế, khoá chính của bảng HOC_SINH trong nhà trường nên chọn trường thông tin nào sau đây?', opts: ['Họ và tên học sinh.', 'Mã định danh học sinh.', 'Ngày tháng năm sinh.', 'Địa chỉ nơi thường trú.'], ans: 1, exp: 'Mã định danh học sinh là duy nhất cho mỗi học sinh, không bị trùng lặp.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Thao tác sửa lại tên "Dương Hồng Anh" thành "Dương Hoàng Anh" trong bảng điểm môn Toán là ví dụ của công việc nào?', opts: ['Cập nhật dữ liệu.', 'Khai thác thông tin.', 'Phân tích dữ liệu.', 'Thiết kế bảng tính.'], ans: 0, exp: 'Sửa đổi giá trị dữ liệu là một thao tác cập nhật dữ liệu.' },
+            { topic: 'CSDL quan hệ', q: 'Trong cơ sở dữ liệu quan hệ, ưu điểm nổi bật nhất so với việc lưu trữ rời rạc bằng các tệp văn bản riêng lẻ là gì?', opts: ['Dung lượng tệp luôn lớn hơn rất nhiều.', 'Dữ liệu được quản lí tập trung, nhất quán.', 'Không cần sử dụng phần mềm chuyên dụng.', 'Chỉ một người duy nhất được phép xem.'], ans: 1, exp: 'CSDL quan hệ giúp quản lí tập trung, hạn chế dư thừa và đảm bảo tính nhất quán dữ liệu.' },
+            { topic: 'Hệ điều hành & Phần cứng', q: 'Bộ phận nào trong CPU trực tiếp thực hiện tất cả các phép tính số học và phép toán lôgic của máy tính?', opts: ['Bộ điều khiển (CU).', 'Bộ số học và lôgic (ALU).', 'Bộ nhớ đệm (Cache).', 'Thanh ghi (Register).'], ans: 1, exp: 'ALU (Arithmetic Logic Unit) thực hiện các phép toán số học và lôgic.' },
+            { topic: 'Hệ điều hành & Phần cứng', q: 'Tại sao các thiết bị lưu trữ ngoài như đĩa thể rắn SSD lại có tốc độ truy cập dữ liệu nhanh hơn nhiều so với đĩa cứng HDD truyền thống?', opts: ['Do không có bộ phận chuyển động cơ học.', 'Do luôn có dung lượng nhớ nhỏ hơn HDD.', 'Do hoạt động nhờ nguồn điện một chiều.', 'Do dữ liệu được ghi trên bề mặt từ tính.'], ans: 0, exp: 'SSD sử dụng chip nhớ flash bán dẫn, không có bộ phận cơ học quay như HDD.' },
 
-            // --- 20 CÂU BỔ SUNG CHIA ĐỀU 4 CHỦ ĐỀ (MỖI CHỦ ĐỀ 5 CÂU) ---
-            // Chủ đề 1: Hệ điều hành & Phần cứng (5 câu)
-            { src: 'Bổ sung', topic: 'Hệ điều hành & Phần cứng', q: 'Phần mềm nào dưới đây là hệ điều hành dành riêng cho các thiết bị di động của hãng Apple?', opts: ['Android.', 'iOS.', 'Ubuntu.', 'Windows 10.'], ans: 1, exp: 'iOS là hệ điều hành do Apple phát triển cho iPhone.' },
-            { src: 'Bổ sung', topic: 'Hệ điều hành & Phần cứng', q: 'Đâu là chức năng chính của bộ nhớ RAM trong máy tính?', opts: ['Lưu trữ dữ liệu lâu dài khi tắt máy.', 'Lưu trữ tạm thời chương trình và dữ liệu đang xử lí.', 'Điều phối tín hiệu giữa bàn phím và chuột.', 'Thực hiện các phép cộng trừ nhân chia.'], ans: 1, exp: 'RAM là bộ nhớ truy cập ngẫu nhiên, chỉ lưu tạm dữ liệu khi máy tính còn nguồn điện.' },
-            { src: 'Bổ sung', topic: 'Hệ điều hành & Phần cứng', q: 'Bộ phận nào trong CPU đóng vai trò điều phối, kiểm soát hoạt động của các bộ phận khác?', opts: ['Bộ số học và lôgic (ALU).', 'Bộ điều khiển (CU).', 'Bộ nhớ trong (RAM).', 'Ổ đĩa cứng (SSD).'], ans: 1, exp: 'CU (Control Unit) phát tín hiệu điều khiển mọi hoạt động của CPU và máy tính.' },
-            { src: 'Bổ sung', topic: 'Hệ điều hành & Phần cứng', q: 'Cổng kết nối nào hiện nay vừa truyền được dữ liệu tốc độ cao, vừa truyền hình ảnh và sạc pin trên cùng một dây cáp?', opts: ['Cổng VGA.', 'Cổng USB Type-C.', 'Cổng âm thanh 3.5mm.', 'Cổng PS/2.'], ans: 1, exp: 'USB Type-C hỗ trợ truyền dữ liệu, xuất hình ảnh và sạc nhanh.' },
-            { src: 'Bổ sung', topic: 'Hệ điều hành & Phần cứng', q: 'Phát biểu nào sau đây đúng khi nói về phần mềm nguồn mở?', opts: ['Người dùng tuyệt đối không được xem mã nguồn.', 'Công khai mã nguồn, cho phép người dùng tự do sử dụng, sửa đổi theo giấy phép.', 'Luôn bắt buộc trả phí bản quyền hằng tháng.', 'Chỉ chạy được trên máy tính không có Internet.'], ans: 1, exp: 'Phần mềm nguồn mở cung cấp mã nguồn để cộng đồng có thể xem, sửa đổi và cải tiến.' },
+            { topic: 'Hệ điều hành & Phần cứng', q: 'Phần mềm nào dưới đây là hệ điều hành dành riêng cho các thiết bị di động của hãng Apple?', opts: ['Android.', 'iOS.', 'Ubuntu.', 'Windows 10.'], ans: 1, exp: 'iOS là hệ điều hành do Apple phát triển cho iPhone.' },
+            { topic: 'Hệ điều hành & Phần cứng', q: 'Đâu là chức năng chính của bộ nhớ RAM trong máy tính?', opts: ['Lưu trữ dữ liệu lâu dài khi tắt máy.', 'Lưu trữ tạm thời chương trình và dữ liệu đang xử lí.', 'Điều phối tín hiệu giữa bàn phím và chuột.', 'Thực hiện các phép cộng trừ nhân chia.'], ans: 1, exp: 'RAM là bộ nhớ truy cập ngẫu nhiên, chỉ lưu tạm dữ liệu khi máy tính còn nguồn điện.' },
+            { topic: 'Hệ điều hành & Phần cứng', q: 'Bộ phận nào trong CPU đóng vai trò điều phối, kiểm soát hoạt động của các bộ phận khác?', opts: ['Bộ số học và lôgic (ALU).', 'Bộ điều khiển (CU).', 'Bộ nhớ trong (RAM).', 'Ổ đĩa cứng (SSD).'], ans: 1, exp: 'CU (Control Unit) phát tín hiệu điều khiển mọi hoạt động của CPU và máy tính.' },
+            { topic: 'Hệ điều hành & Phần cứng', q: 'Cổng kết nối nào hiện nay vừa truyền được dữ liệu tốc độ cao, vừa truyền hình ảnh và sạc pin trên cùng một dây cáp?', opts: ['Cổng VGA.', 'Cổng USB Type-C.', 'Cổng âm thanh 3.5mm.', 'Cổng PS/2.'], ans: 1, exp: 'USB Type-C hỗ trợ truyền dữ liệu, xuất hình ảnh và sạc nhanh.' },
+            { topic: 'Hệ điều hành & Phần cứng', q: 'Phát biểu nào sau đây đúng khi nói về phần mềm nguồn mở?', opts: ['Người dùng tuyệt đối không được xem mã nguồn.', 'Công khai mã nguồn, cho phép người dùng tự do sử dụng, sửa đổi theo giấy phép.', 'Luôn bắt buộc trả phí bản quyền hằng tháng.', 'Chỉ chạy được trên máy tính không có Internet.'], ans: 1, exp: 'Phần mềm nguồn mở cung cấp mã nguồn để cộng đồng có thể xem, sửa đổi và cải tiến.' },
 
-            // Chủ đề 2: Internet & An toàn số (5 câu)
-            { src: 'Bổ sung', topic: 'Internet & An toàn số', q: 'Dấu hiệu nào sau đây thường cảnh báo một email hoặc tin nhắn có nguy cơ lừa đảo (Phishing)?', opts: ['Sử dụng địa chỉ email chính thức của nhà trường.', 'Thúc giục hành động gấp và yêu cầu cung cấp mật khẩu hoặc mã OTP.', 'Không chứa bất kỳ đường liên kết lạ nào.', 'Thông báo lịch kiểm tra trên hệ thống LMS của trường.'], ans: 1, exp: 'Kẻ gian thường tạo tâm lí gấp gáp và dụ nạn nhân cung cấp thông tin bảo mật như OTP, mật khẩu.' },
-            { src: 'Bổ sung', topic: 'Internet & An toàn số', q: 'Mục đích chính của việc sử dụng xác thực hai yếu tố (2FA) cho tài khoản cá nhân là gì?', opts: ['Giúp tăng tốc độ mạng Internet.', 'Tăng cường lớp bảo mật, ngăn chặn truy cập trái phép khi lộ mật khẩu.', 'Tự động xóa toàn bộ email cũ.', 'Giảm dung lượng tệp đính kèm.'], ans: 1, exp: '2FA yêu cầu thêm mã xác nhận (OTP/app) bên cạnh mật khẩu để bảo vệ tài khoản.' },
-            { src: 'Bổ sung', topic: 'Internet & An toàn số', q: 'Khi gửi email cho nhiều người mà không muốn họ nhìn thấy địa chỉ email của nhau, ta nên điền địa chỉ vào mục nào?', opts: ['To.', 'Cc.', 'Bcc.', 'Subject.'], ans: 2, exp: 'Bcc (Blind Carbon Copy) giúp ẩn danh sách người nhận với nhau.' },
-            { src: 'Bổ sung', topic: 'Internet & An toàn số', q: 'Trong các dịch vụ sau, dịch vụ nào KHÔNG phải là dịch vụ lưu trữ đám mây?', opts: ['Google Drive.', 'Microsoft OneDrive.', 'Dropbox.', 'Microsoft Paint.'], ans: 3, exp: 'Microsoft Paint là phần mềm vẽ đồ họa cơ bản, không phải dịch vụ lưu trữ đám mây.' },
-            { src: 'Bổ sung', topic: 'Internet & An toàn số', q: 'Hành động nào sau đây thể hiện văn hóa ứng xử lành mạnh trên không gian mạng?', opts: ['Đăng tin đồn chưa được kiểm chứng để câu tương tác.', 'Tôn trọng sự khác biệt, bình luận lịch sự và không xúc phạm người khác.', 'Chia sẻ công khai số điện thoại cá nhân của bạn bè khi chưa xin phép.', 'Sử dụng hình ảnh của người khác để chế giễu.'], ans: 1, exp: 'Ứng xử văn minh, tôn trọng người khác là quy tắc cốt lõi trên mạng xã hội.' },
+            { topic: 'Internet & An toàn số', q: 'Dấu hiệu nào sau đây thường cảnh báo một email hoặc tin nhắn có nguy cơ lừa đảo (Phishing)?', opts: ['Sử dụng địa chỉ email chính thức của nhà trường.', 'Thúc giục hành động gấp và yêu cầu cung cấp mật khẩu hoặc mã OTP.', 'Không chứa bất kỳ đường liên kết lạ nào.', 'Thông báo lịch kiểm tra trên hệ thống LMS của trường.'], ans: 1, exp: 'Kẻ gian thường tạo tâm lí gấp gáp và dụ nạn nhân cung cấp thông tin bảo mật như OTP, mật khẩu.' },
+            { topic: 'Internet & An toàn số', q: 'Mục đích chính của việc sử dụng xác thực hai yếu tố (2FA) cho tài khoản cá nhân là gì?', opts: ['Giúp tăng tốc độ mạng Internet.', 'Tăng cường lớp bảo mật, ngăn chặn truy cập trái phép khi lộ mật khẩu.', 'Tự động xóa toàn bộ email cũ.', 'Giảm dung lượng tệp đính kèm.'], ans: 1, exp: '2FA yêu cầu thêm mã xác nhận (OTP/app) bên cạnh mật khẩu để bảo vệ tài khoản.' },
+            { topic: 'Internet & An toàn số', q: 'Khi gửi email cho nhiều người mà không muốn họ nhìn thấy địa chỉ email của nhau, ta nên điền địa chỉ vào mục nào?', opts: ['To.', 'Cc.', 'Bcc.', 'Subject.'], ans: 2, exp: 'Bcc (Blind Carbon Copy) giúp ẩn danh sách người nhận với nhau.' },
+            { topic: 'Internet & An toàn số', q: 'Trong các dịch vụ sau, dịch vụ nào KHÔNG phải là dịch vụ lưu trữ đám mây?', opts: ['Google Drive.', 'Microsoft OneDrive.', 'Dropbox.', 'Microsoft Paint.'], ans: 3, exp: 'Microsoft Paint là phần mềm vẽ đồ họa cơ bản, không phải dịch vụ lưu trữ đám mây.' },
+            { topic: 'Internet & An toàn số', q: 'Hành động nào sau đây thể hiện văn hóa ứng xử lành mạnh trên không gian mạng?', opts: ['Đăng tin đồn chưa được kiểm chứng để câu tương tác.', 'Tôn trọng sự khác biệt, bình luận lịch sự và không xúc phạm người khác.', 'Chia sẻ công khai số điện thoại cá nhân của bạn bè khi chưa xin phép.', 'Sử dụng hình ảnh của người khác để chế giễu.'], ans: 1, exp: 'Ứng xử văn minh, tôn trọng người khác là quy tắc cốt lõi trên mạng xã hội.' },
 
-            // Chủ đề 3: Quản lí dữ liệu & QTCSDL (5 câu)
-            { src: 'Bổ sung', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Phần mềm nào cho phép người dùng định nghĩa, tạo lập, cập nhật, truy xuất và bảo mật cơ sở dữ liệu?', opts: ['Hệ quản trị cơ sở dữ liệu (DBMS).', 'Phần mềm trình chiếu PowerPoint.', 'Trình duyệt web Google Chrome.', 'Phần mềm nén tệp WinRAR.'], ans: 0, exp: 'Hệ QTCSDL (DBMS) là công cụ quản lí và thao tác trên cơ sở dữ liệu.' },
-            { src: 'Bổ sung', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Thuộc tính "Tính nhất quán" của dữ liệu trong CSDL có ý nghĩa gì?', opts: ['Dữ liệu luôn giữ nguyên không bao giờ được sửa.', 'Dữ liệu phản ánh đúng và không mâu thuẫn nhau ở các nơi lưu trữ.', 'Mỗi bảng chỉ được phép có 1 bản ghi.', 'Chỉ lưu trữ được dữ liệu dạng số.'], ans: 1, exp: 'Tính nhất quán đảm bảo các dữ liệu liên quan đồng bộ, không mâu thuẫn.' },
-            { src: 'Bổ sung', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Ngôn ngữ tiêu chuẩn phổ biến nhất để tạo lập và truy vấn dữ liệu trong các hệ QTCSDL quan hệ là gì?', opts: ['HTML.', 'CSS.', 'SQL.', 'Scratch.'], ans: 2, exp: 'SQL (Structured Query Language) là ngôn ngữ truy vấn có cấu trúc chuẩn.' },
-            { src: 'Bổ sung', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Thao tác nào giúp đảm bảo khôi phục lại dữ liệu khi xảy ra sự cố hỏng ổ cứng hoặc mất dữ liệu?', opts: ['Xóa dữ liệu cũ.', 'Sao lưu dự phòng (Backup) định kì.', 'Chỉnh phông chữ trong bảng.', 'Tắt máy tính đột ngột.'], ans: 1, exp: 'Sao lưu dự phòng (Backup) giúp khôi phục an toàn khi hệ thống gặp sự cố.' },
-            { src: 'Bổ sung', topic: 'Quản lí dữ liệu & QTCSDL', q: 'Trong bài toán quản lí thư viện, việc thêm một đầu sách mới vừa nhập vào bảng SACH thuộc thao tác nào?', opts: ['Cập nhật dữ liệu.', 'Truy xuất dữ liệu.', 'Phân tích biểu đồ.', 'Thu hồi quyền.'], ans: 0, exp: 'Thêm bản ghi mới vào bảng là thao tác cập nhật dữ liệu.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Phần mềm nào cho phép người dùng định nghĩa, tạo lập, cập nhật, truy xuất và bảo mật cơ sở dữ liệu?', opts: ['Hệ quản trị cơ sở dữ liệu (DBMS).', 'Phần mềm trình chiếu PowerPoint.', 'Trình duyệt web Google Chrome.', 'Phần mềm nén tệp WinRAR.'], ans: 0, exp: 'Hệ QTCSDL (DBMS) là công cụ quản lí và thao tác trên cơ sở dữ liệu.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Thuộc tính "Tính nhất quán" của dữ liệu trong CSDL có ý nghĩa gì?', opts: ['Dữ liệu luôn giữ nguyên không bao giờ được sửa.', 'Dữ liệu phản ánh đúng và không mâu thuẫn nhau ở các nơi lưu trữ.', 'Mỗi bảng chỉ được phép có 1 bản ghi.', 'Chỉ lưu trữ được dữ liệu dạng số.'], ans: 1, exp: 'Tính nhất quán đảm bảo các dữ liệu liên quan đồng bộ, không mâu thuẫn.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Ngôn ngữ tiêu chuẩn phổ biến nhất để tạo lập và truy vấn dữ liệu trong các hệ QTCSDL quan hệ là gì?', opts: ['HTML.', 'CSS.', 'SQL.', 'Scratch.'], ans: 2, exp: 'SQL (Structured Query Language) là ngôn ngữ truy vấn có cấu trúc chuẩn.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Thao tác nào giúp đảm bảo khôi phục lại dữ liệu khi xảy ra sự cố hỏng ổ cứng hoặc mất dữ liệu?', opts: ['Xóa dữ liệu cũ.', 'Sao lưu dự phòng (Backup) định kì.', 'Chỉnh phông chữ trong bảng.', 'Tắt máy tính đột ngột.'], ans: 1, exp: 'Sao lưu dự phòng (Backup) giúp khôi phục an toàn khi hệ thống gặp sự cố.' },
+            { topic: 'Quản lí dữ liệu & QTCSDL', q: 'Trong bài toán quản lí thư viện, việc thêm một đầu sách mới vừa nhập vào bảng SACH thuộc thao tác nào?', opts: ['Cập nhật dữ liệu.', 'Truy xuất dữ liệu.', 'Phân tích biểu đồ.', 'Thu hồi quyền.'], ans: 0, exp: 'Thêm bản ghi mới vào bảng là thao tác cập nhật dữ liệu.' },
 
-            // Chủ đề 4: CSDL quan hệ (5 câu)
-            { src: 'Bổ sung', topic: 'CSDL quan hệ', q: 'Ai là người đề xuất mô hình cơ sở dữ liệu quan hệ vào những năm 1970?', opts: ['Edgar Frank Codd.', 'Tim Berners-Lee.', 'Alan Turing.', 'Bill Gates.'], ans: 0, exp: 'Edgar Frank Codd đã đề xuất mô hình CSDL quan hệ vào những năm 1970.' },
-            { src: 'Bổ sung', topic: 'CSDL quan hệ', q: 'Trong một bảng của CSDL quan hệ, nếu có nhiều khóa ứng viên thì ta thường chọn khóa nào làm khóa chính?', opts: ['Khóa có nhiều trường nhất.', 'Khóa có ít trường nhất.', 'Khóa chứa toàn kiểu ngày tháng.', 'Khóa đứng ở cuối bảng.'], ans: 1, exp: 'Nguyên tắc chung là ưu tiên chọn khóa có số trường ít nhất làm khóa chính.' },
-            { src: 'Bổ sung', topic: 'CSDL quan hệ', q: 'Trong bảng DIEM (MaHS, MaMon, DiemSo), trường MaHS đóng vai trò gì để liên kết với bảng HOC_SINH (MaHS, HoTen)?', opts: ['Khóa ngoài (Foreign Key).', 'Bản ghi (Record).', 'Kiểu dữ liệu (Data Type).', 'Không phải khóa.'], ans: 0, exp: 'MaHS là khóa chính ở bảng HOC_SINH nên trong bảng DIEM nó là khóa ngoài.' },
-            { src: 'Bổ sung', topic: 'CSDL quan hệ', q: 'Trường "Ngày sinh" của học sinh trong bảng CSDL nên được chọn kiểu dữ liệu nào?', opts: ['Số nguyên (INT).', 'Ngày/tháng/năm (DATE).', 'Lôgic (BOOLEAN).', 'Số thực (REAL).'], ans: 1, exp: 'Kiểu DATE giúp lưu trữ và kiểm soát tính hợp lệ của ngày tháng năm.' },
-            { src: 'Bổ sung', topic: 'CSDL quan hệ', q: 'Việc ghép nối dữ liệu từ hai bảng thông qua khóa ngoài chung được gọi là gì?', opts: ['Liên kết dữ liệu (Join).', 'Xóa dữ liệu (Delete).', 'Sắp xếp dữ liệu (Sort).', 'Nén dữ liệu (Compress).'], ans: 0, exp: 'Ghép nối dữ liệu giữa các bảng dựa vào thuộc tính chung gọi là Join (liên kết dữ liệu).' }
+            { topic: 'CSDL quan hệ', q: 'Ai là người đề xuất mô hình cơ sở dữ liệu quan hệ vào những năm 1970?', opts: ['Edgar Frank Codd.', 'Tim Berners-Lee.', 'Alan Turing.', 'Bill Gates.'], ans: 0, exp: 'Edgar Frank Codd đã đề xuất mô hình CSDL quan hệ vào những năm 1970.' },
+            { topic: 'CSDL quan hệ', q: 'Trong một bảng của CSDL quan hệ, nếu có nhiều khóa ứng viên thì ta thường chọn khóa nào làm khóa chính?', opts: ['Khóa có nhiều trường nhất.', 'Khóa có ít trường nhất.', 'Khóa chứa toàn kiểu ngày tháng.', 'Khóa đứng ở cuối bảng.'], ans: 1, exp: 'Nguyên tắc chung là ưu tiên chọn khóa có số trường ít nhất làm khóa chính.' },
+            { topic: 'CSDL quan hệ', q: 'Trong bảng DIEM (MaHS, MaMon, DiemSo), trường MaHS đóng vai trò gì để liên kết với bảng HOC_SINH (MaHS, HoTen)?', opts: ['Khóa ngoài (Foreign Key).', 'Bản ghi (Record).', 'Kiểu dữ liệu (Data Type).', 'Không phải khóa.'], ans: 0, exp: 'MaHS là khóa chính ở bảng HOC_SINH nên trong bảng DIEM nó là khóa ngoài.' },
+            { topic: 'CSDL quan hệ', q: 'Trường "Ngày sinh" của học sinh trong bảng CSDL nên được chọn kiểu dữ liệu nào?', opts: ['Số nguyên (INT).', 'Ngày/tháng/năm (DATE).', 'Lôgic (BOOLEAN).', 'Số thực (REAL).'], ans: 1, exp: 'Kiểu DATE giúp lưu trữ và kiểm soát tính hợp lệ của ngày tháng năm.' },
+            { topic: 'CSDL quan hệ', q: 'Việc ghép nối dữ liệu từ hai bảng thông qua khóa ngoài chung được gọi là gì?', opts: ['Liên kết dữ liệu (Join).', 'Xóa dữ liệu (Delete).', 'Sắp xếp dữ liệu (Sort).', 'Nén dữ liệu (Compress).'], ans: 0, exp: 'Ghép nối dữ liệu giữa các bảng dựa vào thuộc tính chung gọi là Join (liên kết dữ liệu).' }
         ];
 
         // ============================================================
         // 2. DỮ LIỆU 12 CÂU TRẮC NGHIỆM ĐÚNG / SAI
-        //    (4 câu Đề LẺ + 4 câu Đề CHẴN + 4 câu bổ sung)
         // ============================================================
-        const tfData = [
-            // --- 4 CÂU TỪ ĐỀ LẺ ---
+        const tfDataRaw = [
             {
-                src: 'Đề Lẻ',
-                title: 'Câu 1 (Đề Lẻ): Mối quan hệ giữa phần cứng, hệ điều hành và phần mềm ứng dụng',
+                title: 'Mối quan hệ giữa phần cứng, hệ điều hành và phần mềm ứng dụng',
                 visual: `<div class="max-w-md mx-auto bg-white border rounded-xl p-3 text-center text-xs font-bold space-y-1.5 shadow-sm">
                     <div class="bg-blue-600 text-white py-1.5 rounded-full w-32 mx-auto">Người dùng</div>
                     <div class="text-slate-400">⇅</div>
@@ -189,8 +178,7 @@
                 ]
             },
             {
-                src: 'Đề Lẻ',
-                title: 'Câu 2 (Đề Lẻ): Tình huống tin nhắn vay tiền khẩn cấp trên mạng xã hội',
+                title: 'Tình huống tin nhắn vay tiền khẩn cấp trên mạng xã hội',
                 visual: `<div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-xl text-xs italic text-slate-800">"Mình đang gặp sự cố rất gấp ở bệnh viện, cậu chuyển ngay giúp mình 2 triệu đồng vào số tài khoản 123456789 nhé, tối về mình trả".</div>`,
                 items: [
                     { t: 'Kẻ lừa đảo thường cố tình tạo ra cảm giác khẩn cấp để làm nạn nhân mất bình tĩnh và thiếu sáng suốt.', a: true, exp: 'Đúng. Đây là thủ đoạn tâm lí phổ biến của kẻ lừa đảo.' },
@@ -200,8 +188,7 @@
                 ]
             },
             {
-                src: 'Đề Lẻ',
-                title: 'Câu 3 (Đề Lẻ): Quan sát bảng điểm môn Toán lớp 11A (Học kì I)',
+                title: 'Quan sát bảng điểm môn Toán lớp 11A (Học kì I)',
                 visual: `<div class="overflow-x-auto"><table class="w-full text-xs border bg-white text-center"><thead class="bg-blue-600 text-white"><tr><th class="p-1.5 border">STT</th><th class="p-1.5 border">Họ và tên</th><th class="p-1.5 border">TX1</th><th class="p-1.5 border">TX2</th><th class="p-1.5 border">TX3</th><th class="p-1.5 border">GK</th><th class="p-1.5 border">CK</th></tr></thead>
                     <tbody>
                         <tr><td class="p-1 border">1</td><td class="p-1 border text-left">Dương Hoàng Anh</td><td class="p-1 border">8</td><td class="p-1 border">7</td><td class="p-1 border">7</td><td class="p-1 border">9</td><td class="p-1 border">8</td></tr>
@@ -218,8 +205,7 @@
                 ]
             },
             {
-                src: 'Đề Lẻ',
-                title: 'Câu 4 (Đề Lẻ): Biểu đồ phân loại kết quả môn Toán lớp 11A (40 học sinh)',
+                title: 'Biểu đồ phân loại kết quả môn Toán lớp 11A (40 học sinh)',
                 visual: `<div class="bg-white border rounded-xl p-3 text-xs grid grid-cols-4 gap-2 text-center font-bold">
                     <div class="bg-emerald-100 text-emerald-800 p-2 rounded-lg">Tốt<br><span class="text-base">20%</span><br>(8 HS)</div>
                     <div class="bg-blue-100 text-blue-800 p-2 rounded-lg">Khá<br><span class="text-base">40%</span><br>(16 HS)</div>
@@ -233,11 +219,8 @@
                     { t: 'Nhờ biểu đồ trực quan này, giáo viên có thể nhanh chóng đánh giá mặt bằng chung chất lượng học tập môn Toán của lớp 11A.', a: true, exp: 'Đúng. Biểu đồ giúp quan sát trực quan và đánh giá nhanh chóng.' }
                 ]
             },
-
-            // --- 4 CÂU TỪ ĐỀ CHẴN ---
             {
-                src: 'Đề Chẵn',
-                title: 'Câu 5 (Đề Chẵn): Vai trò của Hệ điều hành và Phần mềm ứng dụng',
+                title: 'Vai trò của Hệ điều hành và Phần mềm ứng dụng',
                 items: [
                     { t: 'Hệ điều hành đóng vai trò môi trường trung gian giúp phần mềm ứng dụng khai thác hiệu quả phần cứng máy tính.', a: true, exp: 'Đúng. Đây là vai trò cốt lõi của hệ điều hành.' },
                     { t: 'Các phần mềm ứng dụng như Word hay Chrome có thể trực tiếp điều khiển CPU và ổ đĩa mà không cần gọi dịch vụ của hệ điều hành.', a: false, exp: 'Sai. Phần mềm ứng dụng luôn phải gọi dịch vụ thông qua hệ điều hành.' },
@@ -246,8 +229,7 @@
                 ]
             },
             {
-                src: 'Đề Chẵn',
-                title: 'Câu 6 (Đề Chẵn): Tình huống quảng cáo trúng thưởng iPhone yêu cầu OTP',
+                title: 'Tình huống quảng cáo trúng thưởng iPhone yêu cầu OTP',
                 visual: `<div class="bg-rose-50 border-l-4 border-rose-500 p-3 rounded-r-xl text-xs italic text-slate-800">"Chúc mừng bạn đã trúng thưởng 1 chiếc điện thoại iPhone đời mới nhất, hãy nhấp vào liên kết và cung cấp thông tin thẻ ngân hàng cùng mã OTP để nộp 200.000đ phí vận chuyển nhận quà".</div>`,
                 items: [
                     { t: 'Đây là dấu hiệu điển hình của hình thức lừa đảo dưới dạng thông báo tin tốt.', a: true, exp: 'Đúng. Lừa đảo trúng thưởng giả mạo rất phổ biến.' },
@@ -257,8 +239,7 @@
                 ]
             },
             {
-                src: 'Đề Chẵn',
-                title: 'Câu 7 (Đề Chẵn): Quan sát bảng điểm các môn cuối học kì I lớp 11A',
+                title: 'Quan sát bảng điểm các môn cuối học kì I lớp 11A',
                 visual: `<div class="overflow-x-auto"><table class="w-full text-xs border bg-white text-center"><thead class="bg-emerald-600 text-white"><tr><th class="p-1.5 border">STT</th><th class="p-1.5 border">Họ và tên</th><th class="p-1.5 border">Toán</th><th class="p-1.5 border">Tin</th><th class="p-1.5 border">Lí</th><th class="p-1.5 border">Hoá</th><th class="p-1.5 border">Sinh</th><th class="p-1.5 border">Văn</th></tr></thead>
                     <tbody>
                         <tr><td class="p-1 border">1</td><td class="p-1 border text-left">Dương Hoàng Anh</td><td class="p-1 border">8</td><td class="p-1 border">10</td><td class="p-1 border">10</td><td class="p-1 border">9</td><td class="p-1 border">10</td><td class="p-1 border">6</td></tr>
@@ -273,8 +254,7 @@
                 ]
             },
             {
-                src: 'Đề Chẵn',
-                title: 'Câu 8 (Đề Chẵn): So sánh điểm cuối kì I giữa Dương Hoàng Anh và Lương Việt Anh',
+                title: 'So sánh điểm cuối kì I giữa Dương Hoàng Anh và Lương Việt Anh',
                 items: [
                     { t: 'Ở cả 6 môn học được thống kê trên biểu đồ, điểm của Dương Hoàng Anh đều cao hơn điểm của Lương Việt Anh.', a: false, exp: 'Sai. Môn Ngữ văn Dương Hoàng Anh được 6, Lương Việt Anh được 7.' },
                     { t: 'Môn Ngữ văn là môn duy nhất trên biểu đồ mà Lương Việt Anh có điểm số cao hơn Dương Hoàng Anh.', a: true, exp: 'Đúng. 7 > 6.' },
@@ -282,11 +262,8 @@
                     { t: 'Biểu đồ này cho thấy không thể dùng dữ liệu điểm đã lưu trữ để khai thác thông tin phục vụ đánh giá học sinh.', a: false, exp: 'Sai. Biểu đồ chứng minh hoàn toàn có thể khai thác thông tin trực quan từ dữ liệu điểm.' }
                 ]
             },
-
-            // --- 4 CÂU BỔ SUNG CHIA ĐỀU 4 CHỦ ĐỀ ---
             {
-                src: 'Bổ sung',
-                title: 'Câu 9 (Bổ sung – Chủ đề Hệ điều hành & Phần cứng)',
+                title: 'Cấu trúc máy tính và phần mềm nguồn mở',
                 items: [
                     { t: 'CPU là bộ xử lí trung tâm, có chứa Bộ điều khiển (CU) và Bộ số học và lôgic (ALU).', a: true, exp: 'Đúng.' },
                     { t: 'Dữ liệu lưu trên RAM vẫn được giữ nguyên hoàn toàn sau khi tắt nguồn máy tính.', a: false, exp: 'Sai. RAM là bộ nhớ tạm thời, mất dữ liệu khi tắt nguồn.' },
@@ -295,8 +272,7 @@
                 ]
             },
             {
-                src: 'Bổ sung',
-                title: 'Câu 10 (Bổ sung – Chủ đề Internet & An toàn số)',
+                title: 'Lưu trữ đám mây và an toàn thông tin trên mạng',
                 items: [
                     { t: 'Lưu trữ đám mây (như Google Drive, OneDrive) cho phép truy cập dữ liệu từ nhiều thiết bị có kết nối Internet.', a: true, exp: 'Đúng.' },
                     { t: 'Khi chia sẻ tệp tài liệu, nên cấp quyền "Chỉnh sửa" cho tất cả mọi người kể cả khi chỉ muốn họ đọc tài liệu.', a: false, exp: 'Sai. Nếu chỉ muốn người khác đọc thì chỉ nên cấp quyền "Chỉ xem".' },
@@ -305,8 +281,7 @@
                 ]
             },
             {
-                src: 'Bổ sung',
-                title: 'Câu 11 (Bổ sung – Chủ đề Quản lí dữ liệu & QTCSDL)',
+                title: 'Quản lí dữ liệu và Hệ quản trị cơ sở dữ liệu',
                 items: [
                     { t: 'Cập nhật dữ liệu bao gồm các thao tác thêm bản ghi mới, sửa đổi dữ liệu và xóa bản ghi.', a: true, exp: 'Đúng.' },
                     { t: 'Hệ QTCSDL chỉ dùng để lưu trữ văn bản, không hỗ trợ tìm kiếm hay sắp xếp dữ liệu.', a: false, exp: 'Sai. Truy xuất, tìm kiếm, sắp xếp là chức năng thế mạnh của hệ QTCSDL.' },
@@ -315,8 +290,7 @@
                 ]
             },
             {
-                src: 'Bổ sung',
-                title: 'Câu 12 (Bổ sung – Chủ đề Cơ sở dữ liệu quan hệ)',
+                title: 'Các đặc trưng cơ bản của cơ sở dữ liệu quan hệ',
                 items: [
                     { t: 'Trong CSDL quan hệ, mỗi bảng lưu trữ thông tin của các đối tượng có cùng thuộc tính.', a: true, exp: 'Đúng.' },
                     { t: 'Khóa chính của một bảng có thể chứa các giá trị trùng lặp nhau nếu bảng có nhiều hơn 100 dòng.', a: false, exp: 'Sai. Giá trị khóa chính luôn phải duy nhất trên toàn bảng.' },
@@ -326,11 +300,24 @@
             }
         ];
 
+        // Hàm trộn ngẫu nhiên (Fisher-Yates)
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        let mcqData = shuffleArray(mcqDataRaw);
+        let tfData = shuffleArray(tfDataRaw);
+
         // ============================================================
         // 3. TRẠNG THÁI & LOGIC TƯƠNG TÁC
         //    Quy tắc: SAI không công bố đáp án; ĐÚNG mới công bố!
         // ============================================================
-        const topics = ['Tất cả', ...new Set(mcqData.map(q => q.topic))];
+        const topics = ['Tất cả', ...new Set(mcqDataRaw.map(q => q.topic))];
         let activeTopic = 'Tất cả';
         const mcqSolved = new Set();        // index các câu MCQ đã chọn ĐÚNG
         const mcqWrongTries = {};           // { idx: Set(optionIdx đã chọn sai) }
@@ -370,17 +357,18 @@
         function renderMCQ() {
             const letters = ['A', 'B', 'C', 'D'];
             const container = document.getElementById('section-mcq');
+            let displayNum = 0;
             container.innerHTML = mcqData.map((q, idx) => {
                 if (activeTopic !== 'Tất cả' && q.topic !== activeTopic) return '';
+                displayNum++;
                 const isSolved = mcqSolved.has(idx);
                 const wrongs = mcqWrongTries[idx] || new Set();
                 return `
                 <div class="bg-white rounded-2xl border ${isSolved ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} p-4 sm:p-5 shadow-sm space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
                         <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700">${q.topic}</span>
-                        <span class="text-slate-400">Nguồn: ${q.src}</span>
                     </div>
-                    <p class="font-bold text-sm sm:text-base text-slate-900"><span class="text-blue-600">Câu ${idx + 1}.</span> ${q.q}</p>
+                    <p class="font-bold text-sm sm:text-base text-slate-900"><span class="text-blue-600">Câu ${displayNum}.</span> ${q.q}</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         ${q.opts.map((opt, oi) => {
                             let cls = 'opt-btn text-left p-3 rounded-xl border text-xs sm:text-sm font-medium transition flex items-start gap-2.5 ';
@@ -433,10 +421,10 @@
                 return `
                 <div class="bg-white rounded-2xl border ${allOk ? 'border-emerald-300' : 'border-slate-200'} p-4 sm:p-5 shadow-sm space-y-3.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">${q.src}</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">Câu hỏi Đúng / Sai</span>
                         <span class="text-xs font-bold ${allOk ? 'text-emerald-600' : 'text-slate-400'}">${solvedSet.size}/4 ý đúng</span>
                     </div>
-                    <h3 class="font-bold text-sm sm:text-base text-slate-900">${q.title}</h3>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900"><span class="text-teal-700">Câu ${qi + 1}.</span> ${q.title}</h3>
                     ${q.visual ? `<div class="my-2">${q.visual}</div>` : ''}
                     <div class="divide-y border rounded-xl overflow-hidden">
                         ${q.items.map((it, ii) => {
@@ -490,6 +478,8 @@
             Object.keys(mcqWrongTries).forEach(k => delete mcqWrongTries[k]);
             Object.keys(tfSolvedItems).forEach(k => delete tfSolvedItems[k]);
             Object.keys(tfWrongItems).forEach(k => delete tfWrongItems[k]);
+            mcqData = shuffleArray(mcqDataRaw);
+            tfData = shuffleArray(tfDataRaw);
             updateProgress();
             renderMCQ();
             renderTF();
